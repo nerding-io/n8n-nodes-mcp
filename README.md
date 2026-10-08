@@ -320,7 +320,7 @@ The following MCP servers have been verified to work well with this node:
 
 | Server | Install | Description |
 |--------|---------|-------------|
-| [@automatelab/n8n-mcp](https://automatelab.tech/n8n-mcp-server/) | `npx @automatelab/n8n-mcp` | n8n-specific MCP server: lint workflows, explain node configs, diff versions, replay failed executions, and drive live n8n instances — built for AI agents debugging and building n8n automations |
+| [@automatelab/n8n-mcp](https://automatelab.tech/n8n-mcp-server/) | `npx -y @automatelab/n8n-mcp` | n8n-specific MCP server: lint workflows, explain node configs, diff versions, replay failed executions, and drive live n8n instances — built for AI agents debugging and building n8n automations |
 
 > Have an MCP server that works with this node? Open a PR to add it to this list!
 

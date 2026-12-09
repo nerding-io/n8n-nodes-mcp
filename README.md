@@ -182,6 +182,33 @@ This example shows how to set up and use the Brave Search MCP server:
 
 The node will execute the search and return the results in the output.
 
+### Example: Using Floo MCP Server
+
+This example shows how to set up and use the Floo MCP server. Floo lets you build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Floo hosts its MCP server remotely, so there is nothing to install locally.
+
+1. Get a Floo API key from your Floo account. This is the key you would set as the `FLOO_KEY` environment variable in other MCP clients.
+
+2. Configure MCP Client credentials:
+   - In the node settings, select **Connection Type**: `HTTP Streamable`
+   - Create new credentials of type **MCP Client (HTTP Streamable) API**
+   - Set **HTTP Streamable URL**: `https://api.getfloo.com/mcp`
+   - Set **Additional Headers**: `Authorization=Bearer your-floo-api-key` (replace `your-floo-api-key` with your `FLOO_KEY` value; headers use NAME=VALUE format, one per line)
+
+   Floo also supports OAuth for clients that support it; the Bearer header above is the simplest option in n8n.
+
+3. Create a workflow that uses the MCP Client node:
+   - Add an MCP Client node
+   - Set the Connection Type to `HTTP Streamable`
+   - Select your Floo credentials
+   - Select the "List Tools" operation to see the available Floo tools (40 tools covering apps, Postgres, auth, scheduled jobs and storage)
+   - Add another MCP Client node
+   - Select the "Execute Tool" operation
+   - Choose a tool returned by List Tools, for example one for creating or deploying an app, and set its parameters
+
+The node will execute the tool against your Floo account and return the results in the output. You can also use the Floo MCP Client node as a tool in an AI Agent (see [Using as a Tool](#using-as-a-tool)), so the agent can ship and run apps on Floo as part of a workflow.
+
+For more on the Floo MCP server, see the [Floo MCP documentation](https://getfloo.com/docs/guides/mcp).
+
 ### Example: Multi-Server Setup with AI Agent
 
 This example demonstrates how to set up multiple MCP servers in a production environment and use them with an AI agent:
